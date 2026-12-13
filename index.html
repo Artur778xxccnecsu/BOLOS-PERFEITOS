@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doces &amp; Bolos da Casa - Catálogo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      color: #4a122b;
+      background: linear-gradient(135deg, #ffd6e7, #ff85b3, #ffb3d1, #ff5c9d);
+      background-size: 300% 300%;
+      animation: fundoRosa 10s ease infinite;
+      padding: 32px 16px 120px;
+    }
+    @keyframes fundoRosa {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #ff9ec4;
+      border-radius: 24px;
+      padding: 28px 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(190, 35, 98, 0.16);
+      animation: flutuarSuave 4s ease-in-out infinite;
+    }
+    @keyframes flutuarSuave {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .demo-badge {
+      display: inline-block;
+      background: #ffe0ed;
+      color: #9e1b52;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 2rem; color: #8f1448; margin-bottom: 8px; }
+    .sub { color: #6b2241; font-size: 1rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255, 247, 251, 0.95);
+      border: 2px solid #ff8fb8;
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(165, 24, 82, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #ff2e82;
+      box-shadow: 0 16px 32px rgba(255, 46, 130, 0.28);
+    }
+    .tag {
+      align-self: flex-start;
+      background: #ffd1e3;
+      color: #9c154d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 1.25rem; color: #7d103e; margin-bottom: 8px; }
+    .desc { font-size: 0.95rem; line-height: 1.45; color: #5e273e; margin-bottom: 18px; }
+    .bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .preco { font-size: 1.1rem; color: #a3124e; }
+    .btn-add {
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff2e82, #ff69a5);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-add:hover { transform: scale(1.04); filter: brightness(1.06); }
+    .btn-add:active { transform: scale(0.97); }
+
+    /* Barra fixa do pedido */
+    .pedido-box {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 2px solid #ff7eb3;
+      box-shadow: 0 -8px 24px rgba(130, 15, 62, 0.2);
+      padding: 14px 18px;
+      z-index: 50;
+    }
+    .pedido-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .itens-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .chip {
+      background: #ffe3ef;
+      color: #871243;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip button {
+      border: none;
+      background: transparent;
+      color: #9e1b52;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+    .acoes-pedido {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-limpar {
+      border: 1px solid #e082a9;
+      background: #fff5f9;
+      color: #851644;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-zap {
+      text-decoration: none;
+      background: #1ea952;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 16px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .btn-zap.desativado {
+      background: #b8b8b8;
+      pointer-events: none;
+    }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: #5c1332;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="demo-badge">Modelo de Demonstração - Catálogo Digital</div>
+      <h1>Doces &amp; Bolos da Casa</h1>
+      <p class="sub">Adicione os bolos que você quiser e envie seu pedido montado no WhatsApp.</p>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <span class="tag">Encomenda Rápida</span>
+        <h2>Bolo de Morango com Chantilly</h2>
+        <p class="desc">Massa fofinha, recheio cremoso de leite condensado e morangos frescos.</p>
+        <div class="bottom">
+          <strong class="preco">R$ 65,00</strong>
+          <button class="btn-add" onclick="adicionarBolo('Bolo de Morango com Chantilly', 65)">+ Adicionar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Encomenda Rápida</span>
+        <h2>Bolo Brigadeiro Rosa</h2>
+        <p class="desc">Cobertura cremosa de chocolate branco e brigadeiro artesanal.</p>
+        <div class="bottom">
+          <strong class="preco">R$ 58,00</strong>
+          <button class="btn-add" onclick="adicionarBolo('Bolo Brigadeiro Rosa', 58)">+ Adicionar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Encomenda Rápida</span>
+        <h2>Bolo Red Velvet</h2>
+        <p class="desc">Massa aveludada com cobertura suave e visual elegante para festas.</p>
+        <div class="bottom">
+          <strong class="preco">R$ 75,00</strong>
+          <button class="btn-add" onclick="adicionarBolo('Bolo Red Velvet', 75)">+ Adicionar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Encomenda Rápida</span>
+        <h2>Bolo de Chocolate Trufado</h2>
+        <p class="desc">Camadas intensas de chocolate meio amargo com recheio trufado.</p>
+        <div class="bottom">
+          <strong class="preco">R$ 70,00</strong>
+          <button class="btn-add" onclick="adicionarBolo('Bolo de Chocolate Trufado', 70)">+ Adicionar</button>
+        </div>
+      </article>
+    </main>
+
+    <footer>Modelo de demonstração • Criado por Artur Luiz</footer>
+  </div>
+
+  <div class="pedido-box">
+    <div class="pedido-inner">
+      <div>
+        <div>
+          <strong id="resumo-qtd">Seu pedido (0 itens)</strong> •
+          <strong id="resumo-total">Total: R$ 0,00</strong>
+        </div>
+        <div id="lista-itens" class="itens-lista">
+          <span class="sub" style="font-size: 0.85rem;">Clique em "+ Adicionar" nos bolos desejados.</span>
+        </div>
+      </div>
+
+      <div class="acoes-pedido">
+        <button class="btn-limpar" onclick="limparPedido()">Limpar</button>
+        <a id="btn-whatsapp" class="btn-zap desativado" href="#" target="_blank" rel="noopener noreferrer">
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Troque pelo numero com DDI + DDD + numero (ex: 5597999999999)
+    const WHATSAPP_NUMERO = "5597999999999";
+    let carrinho = [];
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function adicionarBolo(nome, preco) {
+      const existente = carrinho.find((item) => item.nome === nome);
+      if (existente) {
+        existente.qtd += 1;
+      } else {
+        carrinho.push({ nome, preco, qtd: 1 });
+      }
+      atualizarTela();
+    }
+
+    function removerItem(index) {
+      if (carrinho[index].qtd > 1) {
+        carrinho[index].qtd -= 1;
+      } else {
+        carrinho.splice(index, 1);
+      }
+      atualizarTela();
+    }
+
+    function limparPedido() {
+      carrinho = [];
+      atualizarTela();
+    }
+
+    function atualizarTela() {
+      const qtdEl = document.getElementById("resumo-qtd");
+      const totalEl = document.getElementById("resumo-total");
+      const listaEl = document.getElementById("lista-itens");
+      const btnZap = document.getElementById("btn-whatsapp");
+
+      const totalItens = carrinho.reduce((acc, item) => acc + item.qtd, 0);
+      const valorTotal = carrinho.reduce((acc, item) => acc + item.preco * item.qtd, 0);
+
+      qtdEl.textContent = `Seu pedido (${totalItens} ${totalItens === 1 ? "item" : "itens"})`;
+      totalEl.textContent = `Total: ${formatarMoeda(valorTotal)}`;
+
+      if (carrinho.length === 0) {
+        listaEl.innerHTML = '<span class="sub" style="font-size: 0.85rem;">Clique em "+ Adicionar" nos bolos desejados.</span>';
+        btnZap.classList.add("desativado");
+        btnZap.href = "#";
+        return;
+      }
+
+      listaEl.innerHTML = carrinho
+        .map(
+          (item, i) =>
+            `<span class="chip">${item.qtd}x ${item.nome} <button title="Remover um" onclick="removerItem(${i})">×</button></span>`
+        )
+        .join("");
+
+      const linhas = carrinho.map(
+        (item) => `- ${item.qtd}x ${item.nome} (${formatarMoeda(item.preco * item.qtd)})`
+      );
+      const texto = `Olá! Vim pelo catálogo e gostaria de pedir:\n${linhas.join("\n")}\nTotal estimado: ${formatarMoeda(valorTotal)}`;
+
+      btnZap.classList.remove("desativado");
+      btnZap.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+    }
+  </script>
+</body>
+</html>
